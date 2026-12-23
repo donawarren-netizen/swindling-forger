@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Case of the Swindling Forger</title>
+<meta name="claude:search" content="An interactive detective story that teaches how to evaluate a mapped argument. The reader turns pages while red X marks appear on the inspector’s argument maps, and selecting a claim or line shows the question to ask about it. Cobalt blue gallery cover with two nearly identical abstract paintings. Sequel to the Disappearing Diamonds. Also: critical thinking lesson, argument evaluation tutorial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Limelight&display=swap">
+<!--
+  Story, maps and wording: Dōna Warren.
+  The map layout below is adapted from "argument-mapping-live-maps".
+  Copyright (c) 2026 Simon Cullen. MIT License: Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+  of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+  TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+  OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10152a);--ink:light-dark(#171c33,#eceffb);--soft:light-dark(#4a5173,#b9c1e2);--rule:light-dark(#bcc3dd,#434c74);--wall:#1f3a9e;--deep:#152a78;--sun:#ffd447;--lit:#c5ebff;--desk:light-dark(#e6eaf7,#1a2140);--focus:light-dark(#0b5cad,#9fd8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header{background:var(--wall);color:#fff;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+header :focus-visible,.cover :focus-visible{outline-color:#fff}
+header p{margin:0 auto 0 0;font:20px/1.2 Limelight,Georgia,serif}
+header nav{display:flex;flex-wrap:wrap;gap:0 4px}
+header nav button{min-height:44px;padding:4px 12px;border:0;background:none;border-bottom:3px solid transparent}
+header nav button:hover{background:var(--deep)}
+header nav [aria-current]{border-color:var(--sun);font-weight:700}
+
+.cover{flex:1;background:var(--wall);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 4vw;align-items:center;padding:clamp(24px,5vw,64px) max(16px,5vw)}
+.cover h1{margin:0;font:400 clamp(34px,4.6vw,52px)/1.08 Limelight,Georgia,serif;text-wrap:balance}
+.cover .or{margin:14px 0 26px;font-size:22px;line-height:1.3;color:var(--sun)}
+.cover p{max-width:34em;margin:0 0 18px}
+.cover .by{font-size:15px;margin-top:28px}
+.cover svg{width:100%;height:auto;display:block}
+.go{min-height:48px;padding:8px 26px;border:0;border-radius:4px;background:var(--sun);color:#241722;font-weight:700}
+.go:hover{background:#fff}
+
+.desk{flex:1;display:grid;grid-template-columns:minmax(0,24fr) minmax(0,36fr)}
+.desk.is-wide{display:block}
+.story{padding:28px max(16px,3vw) 24px;max-width:42em}
+.is-wide .story{max-width:none}
+.story h2{margin:0 0 18px;font:400 26px/1.2 Limelight,Georgia,serif;text-wrap:balance}
+.story h2:focus{outline:none}
+.story p{margin:0 0 1em}
+.is-wide .story p{max-width:42em}
+mark{background:#ffe75c;color:#1d1720;font-weight:700;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ref{display:inline;padding:0;border:0;background:none;text-align:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:.2em;border-radius:2px}
+.ref.is-lit{background:var(--lit);color:#1d1720;box-shadow:0 0 0 2px var(--lit)}
+.story a{color:inherit}
+.aside{font-size:15px;color:var(--soft)}
+
+.book{background:var(--desk);padding:24px max(16px,2.4vw)}
+.page{position:sticky;top:16px;background:#fff;color:#1f1a1e;border-radius:4px 4px 10px 10px;padding:42px 14px 14px;box-shadow:0 2px 0 #cfc3cc,0 5px 0 #fff,0 6px 0 #cfc3cc,0 14px 24px -10px #0006}
+.page::before{content:'';position:absolute;inset:-9px 18px auto;height:34px;background:radial-gradient(circle at 50% 24px,#4b3a47 4.5px,transparent 5px),linear-gradient(90deg,transparent calc(50% - 2px),#8d8089 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)) 0 0/26px 24px;background-size:26px 34px,26px 24px;background-repeat:repeat-x}
+/* Chapter 1's map is on a café napkin */
+.page.napkin{border-radius:3px;padding-top:26px;box-shadow:0 10px 22px -10px #0006;outline:2px dashed #c9cfe2;outline-offset:-8px}
+.page.napkin::before{content:none}
+.say{margin:10px 0 0;padding:10px 6px 0;border-top:1px solid #cdc3ca;font-size:16px;line-height:1.45;min-height:3.9em}
+
+.map{position:relative;line-height:1.35;color:#1f1a1e}
+.map ul{list-style:none;margin:0;padding:0}
+.map li{margin:0}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.map path{fill:none;stroke-width:2.5}
+.map .yes{stroke:#1d7a3a}.map .no{stroke:#c4201a}
+.map .is-lit{stroke-width:5}
+.box,.tag{position:absolute;top:0;left:0}
+.box{margin:0;font:inherit;line-height:1.35;padding:.5em .7em .55em;border:2px solid #1f1a1e;border-radius:9px;background:#fff;text-align:center}
+.box.dark{background:#4d4a4c;color:#fff;border-color:#111;border-radius:0}
+.box.assumed{border-style:dotted}
+.box:hover,.box[aria-pressed=true]{outline:3px solid #0b5cad;outline-offset:1px}
+.bad{position:absolute}
+.map .bad svg{position:static;display:block;width:22px;height:22px}
+.map .bad path{stroke:#c00d0d;stroke-width:4.5;stroke-linecap:round}
+.box .bad{left:-12px;top:-12px}
+.tag .bad{left:-45px;top:3px}
+.map.list .bad{position:static;display:inline-block;vertical-align:-5px;margin-right:6px}
+.box.is-lit{background:#c5ebff;color:#111}
+.tag{min-width:28px;min-height:26px;padding:0 7px;border:0;border-radius:13px;background:#fff;font-weight:700;line-height:26px;text-align:center;white-space:nowrap}
+.tag.yes{color:#1d7a3a}.tag.no{color:#c4201a}
+button.tag:hover,button.tag[aria-pressed=true]{background:#1f1a1e;color:#fff}
+.map .is-new{animation:in .5s ease-out}
+@keyframes in{from{opacity:0}}
+.map.list :is(.box,.tag){position:relative;display:block;width:fit-content;text-align:left;font-size:16px}
+.map.list .grp{margin:8px 0 0 8px;padding-left:12px;border-left:3px solid #1d7a3a}
+.map.list .grp.no{border-left:3px dashed #c4201a}
+.map.list .grp:has(>.tag[hidden]){border-color:transparent}
+.nb{white-space:nowrap}
+.map.list .grp>ul>li+li{margin-top:8px}
+.map.list .tag{margin-bottom:4px}
+.map.list .tag::after{content:attr(data-what);font-weight:400;color:inherit}
+
+.page #view{overflow:auto;max-height:max(300px,calc(100vh - 304px));padding:0 2px 2px}
+footer{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,3vw);background:var(--bg);border-top:1px solid var(--rule)}
+footer button{min-width:96px;min-height:44px;padding:4px 18px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:700}
+footer #next{background:var(--ink);color:var(--bg)}
+footer p{margin:0;color:var(--soft);font-size:15px;text-align:center}
+html{scroll-padding-bottom:72px}
+@media(max-width:1040px){.page #view{max-height:none}.desk{display:block}.story{padding-bottom:8px;max-width:none}.page{position:relative;top:0}.cover{grid-template-columns:minmax(0,1fr);align-content:center}.cover svg{order:-1;max-width:440px}}
+.abbr{display:none}
+@media(max-width:480px){.abbr{display:inline}header .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{gap:6px}header p{font-size:18px}header nav button{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.map .is-new{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="top" hidden>
+  <p>The Swindling Forger</p>
+  <nav aria-label="Chapters">
+    <button type="button" data-to="0">Cover</button>
+    <button type="button" data-ch="1"><span class="full">Chapter</span><span class="abbr" aria-hidden="true">Ch.</span> 1</button>
+    <button type="button" data-ch="2"><span class="full">Chapter</span><span class="abbr" aria-hidden="true">Ch.</span> 2</button>
+    <button type="button" data-ch="3"><span class="full">Chapter</span><span class="abbr" aria-hidden="true">Ch.</span> 3</button>
+    <button type="button" data-ch="4"><span class="full">Chapter</span><span class="abbr" aria-hidden="true">Ch.</span> 4</button>
+  </nav>
+</header>
+
+<main class="cover" id="cover">
+  <div>
+    <h1 id="title" tabindex="-1">The Case of the Swindling Forger</h1>
+    <p class="or"><i>or</i> How to Evaluate a Mapped Argument</p>
+    <p>Conway Swindle has been arrested for forging works by Sage Pintor, a master of early abstract painting who died in 1920. Inspector Reasoner questioned Swindle extensively, and met with his colleague, Detective Clewell, at a local café to share a coffee and discuss the case.</p>
+    <button type="button" class="go" data-to="1">Open the case</button>
+    <p class="by">Dōna Warren, The University of Wisconsin-Stevens Point<br>Sage Pintor, like Reasoner and Clewell, is a fictional character.</p>
+  </div>
+  <svg id="art" viewBox="0 0 600 430" role="img" aria-label="Two framed abstract paintings that look almost alike. Both are signed Pintor."></svg>
+</main>
+
+<main class="desk" id="desk" hidden>
+  <div class="story" id="story">
+    <h2 id="chapter" tabindex="-1"></h2>
+
+    <!-- Each section is one page. data-map: which map. data-show: what is on it so far ("all" for the whole map).
+         data-bad: what has a red X. data-light: what is lit when the page opens.
+         data-ask: which questions have been taught, 0 none, 1 claims, 2 inferences, 3 outferences. -->
+    <section data-ch="1" data-map="innocent" data-ask="0">
+      <p>“So what do you think?” asked Clewell. “It seems to me that the paintings Swindle sold to collectors must be authentic Pintors. For one thing, experts in early abstract art were convinced of the paintings’ authenticity. Surely, no art experts could be mistaken about something like that. For another thing, there are rumors that Pintor painted a number of works in secret and hid them away in a Parisian attic. This means it’s reasonable to think someone might stumble across a stash of previously unknown Pintors in a storage locker.”</p>
+      <p>“This reminds me!” said Reasoner, “After we solved the Case of the Disappearing Diamonds, you expressed some interest in learning more about how to evaluate an argument once it’s mapped. Allow me to map the argument you just gave, and we can start by evaluating that.”</p>
+      <p>After writing on a napkin for a bit, Reasoner slid this map over to Clewell.</p>
+      <p>“Does that capture your thinking?” asked Reasoner.</p>
+      <p>“It looks right to me,” said Clewell.</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3" data-ask="0">
+      <p>“Very good!” Reasoner proceeded. “So we can begin. <mark>There are only two things we need to evaluate when we assess an argument: the <i>claims</i>, which are the sentences in the boxes, and the <i>connections</i>, which are the lines that connect claims on the top to the claims below them.</mark></p>
+      <p><mark>When we assess claims, we should always ask ‘Is this true?’</mark> For example, let’s look at Claim 2. It’s true that experts were convinced of the paintings’ authenticity, so Claim 2 is fine. But is Claim 3 true? I don’t think so. Experts, after all, are fallible. Let’s note that Claim 3 is false.”</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3" data-ask="1">
+      <p>“But, of course, we can’t reject this argument yet because it gives us a different kind of reason to think that the paintings are authentic. If the reasoning on the right holds up, you’ll have given us good reason to think that Swindle is innocent of the charges, so let’s look at that.</p>
+      <p>The first thing to notice is that Claim 5 isn’t like Claims 2, 3, or 4, because <em>you provided reason to think that Claim 5 is true</em>. In particular, you supported it with Claim 4. Claims 2, 3, and 4, however, are all being taken for granted in the argument. You aren’t giving us any reason to accept them. You’re assuming we either accept them already or else will take your word for them. <mark>We can call claims that an argument is taking for granted, claims that don’t have other claims supporting them, “<i>premises</i>”</mark> and <mark>claims that an argument is supporting with <i>other</i> claims “<i>conclusions</i>.”</mark> So, in your argument, Claims 2, 3, and 4 are all premises. Claims 1 and 5 are conclusions. If we <em>want</em>, we can call Claim 1 the <mark>“ultimate conclusion”</mark> because it’s what the argument is ultimately trying to establish, and we can call Claim 5 a <mark>“subconclusion”</mark> because it’s an intermediate step on the way to the ultimate conclusion, but it’s the distinction between premises and conclusions that’s the most important thing to remember here because it’s a good idea to adopt a different attitude toward premises and conclusions when we evaluate an argument.</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3" data-ask="1">
+      <p><mark>If we think that a premise is false, we can simply reject it</mark> because the argument is asking us to accept it. But <mark>if we think that a <i>conclusion</i> is false, we should examine the reasoning supporting that conclusion</mark>. After all, the argument is trying to <em>convince</em> us of a conclusion, so if we aren’t convinced, we should try to figure out why the argument isn’t convincing.</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3 C" data-light="C 4 5" data-ask="2">
+      <p>Looking at your argument, I find that I don’t think Claim 5 is true. I’m unconvinced of it. But why? Is it because I don’t accept Claim 4? No. Claim 4 is true. I’m aware of those rumors. But what about the <em>connection</em>, or inference, between Claim 4 and Claim 5? <mark>To evaluate an inference, we ask, “If a rational person accepted the claim or claims at the bottom of this inference line, how likely would that person be to accept the claim at the top of that line on this basis?”</mark> In this case, if a rational person accepted Claim 4, how likely would that person be to accept Claim 5 on those grounds? Not very likely, it seems to me. Rumors are just rumors, after all, so one could believe Claim 4, and acknowledge the <em>existence</em> of the rumors, without thinking that the rumors are <em>true</em>. And even if the rumors <em>are</em> true, even if there <em>are</em> missing Pintors, is it reasonable to think they could have made their way, unnoticed, from a Parisian attic to a storage locker? The inference between Claim 4 and Claim 5 is weak. Let’s note that, too.</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3 C" data-ask="2">
+      <p>So what about the argument as a whole? Well, this argument has two distinct lines of reasoning. <mark>A line of reasoning is essentially a path to the conclusion</mark>. Because we need only one solid path to arrive at the conclusion safely, <mark>an argument is good if it has even <i>one</i> good line of reasoning supporting its conclusion</mark>. <mark>In order for a line of reasoning to be good, however, <i>all</i> of the premises and <i>all</i> of the inferences within that line of reasoning must be good.</mark> The first line of reasoning in this argument fails because it has a false premise. Because Claim 3 is false, and because Claim 2 needs Claim 3 to support Claim 1, that line of reasoning doesn’t establish the truth of Claim 1. And the second line of reasoning fails because it has a weak inference. Because Inference C is weak, the argument gives us no reason to accept Claim 5. And that, of course, means that the argument can’t expect us to conclude Claim 1 on the basis of Claim 5. The argument gives us no other lines of reasoning in support of its conclusion, so the argument is bad. It fails to support the conclusion.</p>
+    </section>
+    <section data-ch="1" data-map="innocent" data-bad="3 C" data-ask="2">
+      <p>Now this doesn’t mean that the conclusion is <em>wrong</em>, of course! Nothing we’ve seen so far is reason to think that the paintings Swindle sold <em>aren’t</em> authentic Pintors. <mark>Even if an argument fails to <i>show</i> that a conclusion is true - even if the argument is bad, in other words - the conclusion can nonetheless <i>be</i> true. We just shouldn’t believe it on the basis of that argument.</mark>”</p>
+      <p>“Fair enough,” admitted Clewell. “This argument doesn’t establish that Swindle is innocent. But Swindle could <em>be</em> innocent anyway, for all we’ve seen so far!”</p>
+      <p>“Exactly!” said Reasoner. “For all we’ve seen so far, he <em>could be</em>. Unfortunately, he isn’t.”</p>
+    </section>
+
+    <section data-ch="2" data-map="guilty" data-ask="2">
+      <p>“He’s guilty?!” exclaimed Clewell. “How can you be so sure?”</p>
+      <p>Reasoner passed Clewell his notebook. “Here’s the reasoning.”</p>
+    </section>
+    <section data-ch="2" data-map="guilty" data-light="A 1 2 4" data-ask="2">
+      <p>“Let’s read it from the top down, as we usually do, evaluating it as we go. We’ll start with Inference A. If a rational person accepted Claims 2 and 4, how likely would that person be to conclude Claim 1? Pretty likely, I think, so Inference A is fine.</p>
+    </section>
+    <section data-ch="2" data-map="guilty" data-light="2 B 3" data-ask="2">
+      <p>Claim 2 is a conclusion. Reasons are being given to believe it. So let’s look at that reasoning, focusing first on Inference B. If a rational person believed Claim 3, how likely would that person be to believe Claim 2? Very likely. Inference B is good.</p>
+      <p>Claim 3 is a premise so we can ask ‘Is this true?’ And is it? Yes. Pintor’s death in 1920 is well documented.</p>
+    </section>
+    <section data-ch="2" data-map="guilty" data-light="4 C 5 6" data-ask="2">
+      <p>Turning to Claim 4, we see that it, like Claim 2, is a conclusion so we need to examine the reasoning in its defense. Let’s start with Inference C. If a rational person accepted Claims 5 and 6, how likely would that person be to conclude Claim 4? Very likely. Inference C is strong.</p>
+      <p>Claim 5 is a premise. The argument is taking it for granted. Is it true? Yes. I can show you the chemical analysis if you wish.</p>
+    </section>
+    <section data-ch="2" data-map="guilty" data-light="6 D 7" data-ask="2">
+      <p>Claim 6 is a conclusion so we need to look at the reasoning supporting it. We’ll start with Inference D. If a rational person accepts Claim 7, would that person conclude Claim 6? I think so. That inference is good.</p>
+      <p>Now, finally, what about Claim 7? That’s a premise. Is it true? Indeed it is.</p>
+      <p class="aside">Note: See <a href="https://www.smithsonianmag.com/smart-news/cold-war-nuclear-bomb-tests-helping-researchers-identify-art-forgeries-180972381/">Smithsonian Magazine on nuclear bomb tests and art forgeries</a>.</p>
+    </section>
+    <section data-ch="2" data-map="guilty" data-ask="2">
+      <p>This argument has only one line of reasoning, but it’s a good one because all of its inferences and all of its premises are strong. That means that the argument is good. And <em>that</em> means that we should accept the conclusion as true, or at least probably true. This is an important point. Although a <em>bad</em> argument tells us nothing about the truth or falsity of its conclusion, <mark>if we decide that an argument is <i>good</i>, we should be inclined to accept the conclusion on that basis.</mark> After all, deciding that an argument is good involves deciding that the premises are true and that the conclusion follows from those premises. In this case, we can safely say that the paintings Swindle sold to collectors are <em>not</em> authentic Pintors.</p>
+      <p>Swindle is a forger. In fact, he admits it. And he maintains that he did nothing wrong.”</p>
+      <p>“Nothing wrong?!” gasped Clewell. “How can that be?”</p>
+    </section>
+
+    <section data-ch="3" data-map="defense" data-ask="2">
+      <p>“That was the topic of my recent conversation with Swindle,” Reasoner answered as he turned the page in his notebook. “Here’s a map of his argument. You might find it interesting.”</p>
+      <p>“So tell me,” continued Reasoner, “What do you think of this? What first catches your eye?”</p>
+      <p>“Well,” Clewell said, “I’m no art critic, but what catches my attention right away is Swindle’s claim that Pintor’s paintings are no better than a 2-year-old’s. <em>Surely</em> that’s not right.”</p>
+      <p>“Very good!” cheered Reasoner. “What claim are you looking at?”</p>
+      <p>“Claim 4.”</p>
+    </section>
+    <section data-ch="3" data-map="defense" data-light="4 D 6" data-ask="2">
+      <p>“That’s right. So far, we’ve evaluated an argument by starting at the top and working our way down, and that’s certainly an option. In fact, <mark>starting at the top of an argument and systematically working our way down, evaluating each and every inference and premise in a line of reasoning, is a good approach to take if nothing captures our attention or we need to give a comprehensive assessment of an argument</mark>. <em>However</em>, <mark>most of the time we can begin with a claim that strikes us as wrong or otherwise problematic</mark>. In this case, your attention is quite justifiably drawn to Claim 4, and you think that it’s probably false. So what now?”</p>
+      <p>Clewell looked at the map again and said, “Well, I see that Claim 4 is a conclusion for Swindle. He’s giving us reason to accept it, so I suppose we should examine that reasoning.”</p>
+      <p>“Very good! And when you do, what do you see? Is Inference D strong? Is Claim 6 true?”</p>
+    </section>
+    <section data-ch="3" data-map="defense" data-bad="D" data-light="4 D 6" data-ask="2">
+      <p>“Claim 6 is true, yes. Pintor was more concerned with exploring the potential of color and shape than he was with representing objects. But certainly it doesn’t follow from this that Pintor’s paintings are no better than that of a toddler. Pintor was exploring the expressive potential of a visual medium in a way that 2-year-olds are not. Inference D is bad.”</p>
+      <p>Reasoner noted that on the map.</p>
+    </section>
+    <section data-ch="3" data-map="defense" data-bad="D" data-ask="2">
+      <p>“So now you tell me,” said Reasoner, “Is this enough to undermine Swindle’s argument as a whole?”</p>
+      <p>“Yes,” Clewell answered, “because Swindle gave no other line of reasoning to support his conclusion, that one criticism is enough. After all, it means that Claim 4 isn’t established. And without Claim 4, we don’t get Claim 3. Without Claim 3, we don’t get Claim 2, and without Claim 2, we don’t get Claim 1. Even if Claim 1 is true, Swindle hasn’t given us reason to believe it.”</p>
+      <p>“And with that,” said Reasoner, happily, “you have proven you know how to evaluate a mapped argument!”</p>
+    </section>
+
+    <section data-ch="4" data-map="stodmore" data-ask="2">
+      <p>“I think not,” objected Clewell. “After the Case of the Disappearing Diamonds, I was so enthusiastic about the potential of argument mapping, that I talked about it with my brother-in-law, Dr. Edward Stodgely, who, as you know, is principal of Stodmore Academy. After showing him how to read an argument map, much as you showed me, I maintained that students at Stodmore should learn how to map arguments on the grounds that mapping arguments can be quite enjoyable, and also on the grounds that it can help people think more clearly. Edward vehemently disagreed. First, he said that because argument mapping can be challenging, I’m wrong to think that it can be enjoyable. Then, he said that even if mapping arguments <em>did</em> help people to think more clearly, it wouldn’t follow that Stodmore students should learn how to map because education is about more than thinking clearly.</p>
+      <p>Here’s how I mapped the exchange.”</p>
+    </section>
+    <section data-ch="4" data-map="stodmore" data-ask="2">
+      <p>“You’ve discussed how to evaluate claims,” continued Clewell, “so I know to ask, ‘Is this true?’ of Edward’s Claims 4 and 5. And in fact, I think those claims <em>are</em> true. But you haven’t discussed how I can evaluate relationships C and D, what you call ‘outferences.’”</p>
+      <p>“Well remembered!” crowed Reasoner. “Let’s discuss how to evaluate Outference C by comparing it with how we would evaluate Inference A.</p>
+    </section>
+    <section data-ch="4" data-map="stodmore" data-bad="C" data-light="C 2 4" data-ask="3">
+      <p>Inference A tells us that Claim 2 is reason to believe Claim 1, so we assess it by asking ‘If a rational person accepted Claim 2, how likely would that person be to accept Claim 1 on that basis?’ Outference C tells us that Claim 4 is reason to <em>reject</em> Claim 2, so we assess it by asking ‘If a rational person accepted Claim 4, how likely would that person be to reject Claim 2 on that basis?’ And here, I think, the answer is ‘Not very likely.’ Many challenging activities are enjoyable, after all. In general, <mark>when we evaluate the outference in a Not-So objection, we ask, “If a rational person accepted the claim or claims at the bottom of this outference line, how likely would that person be to reject the claim at the top of that line on this basis?”</mark> We’ve seen that Outference C is weak, so we can note that.</p>
+    </section>
+    <section data-ch="4" data-map="stodmore" data-bad="C" data-light="3 B 1" data-ask="3">
+      <p>“<em>Now</em>, let’s turn to Outference D. But before we evaluate that outference, we should note that when you gave Claim 3 as a reason to accept Claim 1, you were assuming something.”</p>
+      <p>“I was?” asked Clewell.</p>
+      <p>“You were,” responded Reasoner. “If someone didn’t see how Claim 3 supported Claim 1, what would that person need to be told? Or, alternatively, what would we need to say to <em>build a bridge</em> from Claim 3 to Claim 1? Well, Claims 3 and 1 both talk about argument mapping, so we don’t need to build a bridge from argument mapping to argument mapping; they’re the same thing. The concept unique to Claim 3 is ‘helping people think more clearly’ and the concept unique to Claim 1 is ‘Students at Stodmore should learn.’ <em>Those</em> are the concepts we need to connect with our bridge. And because we are going <em>from</em> Claim 3 <em>to</em> Claim 1, we’ll <em>start</em> with ‘helping people think more clearly’ and <em>end</em> with ‘Students at Stodmore should learn.’ The easiest way to build this bridge is to use the ‘If… then…’ format which would give us ‘If something helps people to think more clearly then students at Stodmore should learn it.’ We could polish that, if we wanted to, but it seems fine as it stands. That’s what you assumed, isn’t it?”</p>
+      <p>“Indeed!” exclaimed Clewell. “I was taking that for granted.”</p>
+    </section>
+    <section data-ch="4" data-map="bridge" data-show="1 A 2 C 4 B 3 a 5" data-bad="C" data-light="a" data-ask="3">
+      <p>“Quite so,” Reasoner agreed, “That’s an unstated assumption that works with Claim 3 to support Claim 1. In general, <mark>to find an unstated assumption that works with a reason to support a conclusion, we can identify the concepts unique to the reason and the concepts unique to the conclusion. Then we join those concepts with an “if… then…” sentence that starts with the concepts from the reason and ends with the concepts from the conclusion</mark>. When I supply unstated assumptions, I typically give them lower-case letters instead of numbers and I put them in a different kind of box. When I supply that unstated assumption here, for instance, your argument looks like this.”</p>
+    </section>
+    <section data-ch="4" data-map="bridge" data-bad="C" data-light="D a 5" data-ask="3">
+      <p>“Once we fill in the unstated assumption, Claim a, we can position Claim 5 as a Not-So objection to Claim a instead of as a So-What objection to Claim 3.</p>
+    </section>
+    <section data-ch="4" data-map="bridge" data-bad="C D" data-light="D a 5" data-ask="3">
+      <p><em>Now</em> we can evaluate Outference D exactly as we evaluated Outference C. We ask, ‘If a rational person accepted Claim 5, how likely would that person be to reject Claim a on this basis?’ And it seems to me that the answer to that question is ‘Not very likely at all.’ Granted that education is more than thinking clearly (there are facts to be learned and character traits to be developed, after all) it certainly doesn’t follow from this that we shouldn’t do what we can to help Stodmore students learn to think clearly. Thinking clearly is <em>still important</em>, even if it isn’t the <em>only</em> important thing, so Outference D is bad. Let’s note that.</p>
+      <p>In short, <mark>when we evaluate the outference in a So-What objection, we position that So-What objection as a Not-So objection to the unstated assumption and we evaluate that outference instead</mark>.”</p>
+    </section>
+    <section data-ch="4" data-map="bridge" data-bad="C D" data-ask="3">
+      <p>Clewell finished off the last of his coffee. “That’s a lot to absorb,” he said.</p>
+      <p>“It is,” agreed Reasoner. “It requires thinking-over, and practice, and more thinking-over. But it’s worth the effort because, as you told Edward Stodgely, it can help you think more clearly. And besides, as you’ve noted, thinking this way can be genuinely enjoyable, even if it’s challenging at times.” Reasoner put his napkin on the table and stood up. “Very good!” he said. “That’s enough to think about for now.”</p>
+      <p>“For now?” Clewell repeated. “What do you mean ‘for now’? Is there more to learn?”</p>
+      <p>“Oh my!” Reasoner laughed. “There is, indeed! We can talk about map templates that represent types of arguments. We can talk about how to apply argument mapping to making decisions and solving problems. We can talk about how to construct more complicated arguments. We can talk about how to use argument mapping to have conversations about controversial topics. We can talk about how to map arguments presented in text, which is a skill in itself. There are many rich areas to explore! But all that can wait because we’ve already covered <em>so</em> much ground. You understand how to read an argument map, no matter how complex, and you understand how to evaluate an argument once it’s mapped. Whatever Stodgely might think, that’s enormously useful and something to be proud of.”</p>
+      <p>And with that, they left the café.</p>
+    </section>
+  </div>
+
+  <div class="book" id="book" role="region" aria-label="Argument map">
+    <div class="page" id="paper">
+      <div id="view"><div class="map" id="map"></div></div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+
+<footer id="bar" hidden>
+  <button type="button" id="back">Back</button>
+  <p id="count"></p>
+  <button type="button" id="next">Next</button>
+</footer>
+
+<script>
+{
+/* ---- the maps ---- k: number, t: words, dark: an objector's box, assumed: an unstated assumption, g: what is under it.
+   In a group, l: letter, no: an outference, side: a So-What objection, drawn beside the claim it is about. */
+const enjoyable = () => ({ l: 'A', c: [{ k: 2, t: 'Mapping arguments can be enjoyable.', g: [
+  { l: 'C', no: 1, c: [{ k: 4, dark: 1, t: 'Argument mapping can be challenging.' }] }] }] });
+const MAPS = {
+  innocent: { k: 1, t: 'The paintings Swindle sold to collectors are authentic Pintors.', g: [
+    { l: 'A', c: [{ k: 2, t: 'Experts in early abstract art were convinced of the paintings’ authenticity.' },
+      { k: 3, t: 'No art experts could be mistaken about something like that.' }] },
+    { l: 'B', c: [{ k: 5, t: 'It’s reasonable to think someone might stumble across a stash of previously unknown Pintors in a storage locker.', g: [
+      { l: 'C', c: [{ k: 4, t: 'There are rumors that Pintor painted a number of works in secret and hid them in a Parisian attic.' }] }] }] }] },
+  guilty: { k: 1, t: 'The paintings Swindle sold to collectors are not authentic Pintors.', g: [
+    { l: 'A', c: [{ k: 2, t: 'Pintor could not have used paints created after the mid-20th century.', g: [
+      { l: 'B', c: [{ k: 3, t: 'Pintor died in 1920.' }] }] },
+      { k: 4, t: 'The paints used in the paintings Swindle sold were created after the mid-20th century.', g: [
+        { l: 'C', c: [{ k: 5, t: 'The paints used in the paintings Swindle sold had higher levels of carbon-14 isotopes.' },
+          { k: 6, t: 'Higher levels of carbon-14 isotopes indicate that an object was created after the mid-20th century.', g: [
+            { l: 'D', c: [{ k: 7, t: 'Nuclear bomb testing in the mid-20th century released carbon-14 isotopes into the atmosphere.' }] }] }] }] }] }] },
+  defense: { k: 1, t: 'I did nothing wrong in selling forged Pintors to collectors.', g: [
+    { l: 'A', c: [{ k: 2, t: 'People who collect Pintors deserve to be duped.', g: [
+      { l: 'B', c: [{ k: 3, t: 'People who collect Pintors are credulous posers.', g: [
+        { l: 'C', c: [{ k: 4, t: 'Pintor’s paintings are no better than that of a 2-year-old child.', g: [
+          { l: 'D', c: [{ k: 6, t: 'Pintor’s paintings don’t attempt to represent objects.' }] }] },
+          { k: 5, t: 'Only credulous posers would think works that are no better than that of a 2-year-old child are great art.' }] }] }] }] }] }] },
+  stodmore: { k: 1, t: 'Students at Stodmore should learn how to map arguments.', g: [enjoyable(),
+    { l: 'B', c: [{ k: 3, t: 'Mapping arguments can help people think more clearly.', g: [
+      { l: 'D', no: 1, side: 1, c: [{ k: 5, dark: 1, t: 'Education is about more than thinking clearly.' }] }] }] }] },
+  bridge: { k: 1, t: 'Students at Stodmore should learn how to map arguments.', g: [enjoyable(),
+    { l: 'B', c: [{ k: 3, t: 'Mapping arguments can help people think more clearly.' },
+      { k: 'a', assumed: 1, t: 'If something helps people to think more clearly then students at Stodmore should learn it.', g: [
+        { l: 'D', no: 1, c: [{ k: 5, dark: 1, t: 'Education is about more than thinking clearly.' }] }] }] }] },
+};
+const TITLES = { 1: 'Chapter 1 - The Case for Swindle’s Innocence', 2: 'Chapter 2 - The Case for Swindle’s Guilt', 3: 'Chapter 3 - Swindle’s Defense', 4: 'Chapter 4 - Clewell Objects' };
+
+const $ = id => document.getElementById(id);
+const name = g => `${g.no ? 'Outference' : 'Inference'}${g.l ? ` ${g.l}` : ''}`;
+/** A connection in words, for one the story has not yet said how to evaluate. */
+const read = g => {
+  const who = g.c.map(c => `Claim ${c.k}`).join(' and ');
+  if (g.side) return `${who} shows that Claim ${g.up.k} is not a good reason to believe Claim ${g.up.up.up.k}.`;
+  return `${who}${g.c.length > 1 ? ', taken together, constitute' : ' is'} a reason to ${g.no ? 'deny' : 'believe'} Claim ${g.up.k}.`;
+};
+
+/** The question to ask about a claim or a connection, once the story has taught it. */
+const ask = (x, taught) => {
+  if (x.t) {
+    if (taught < 1) return `Claim ${x.k}: Is this true?`;
+    return (x.g || []).some(g => !g.no) ? `Claim ${x.k} is a conclusion. If we think it’s false, we should examine the reasoning supporting it.`
+      : `Claim ${x.k} is a premise. Is it true? If we think it’s false, we can simply reject it.`;
+  }
+  if (x.side || taught < (x.no ? 3 : 2)) return `${name(x)}: ${read(x)}`;
+  const who = `Claim${x.c.length > 1 ? 's' : ''} ${x.c.map(c => c.k).join(' and ')}`;
+  return `${name(x)}: If a rational person accepted ${who}, how likely would that person be to ${x.no ? 'reject' : 'accept'} Claim ${x.up.k} on that basis?`;
+};
+
+/* ---- drawing a map ---- nested lists of real text, placed as a diagram; a plain list where a diagram won't fit */
+class ArgMap {
+  constructor(host, root) {
+    const X = why => `<span class="bad" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg><span class="sr">Marked ${why}. </span></span>`;
+    this.host = host; this.root = root; this.lit = []; this.seen = new Set(); this.nodes = []; this.groups = [];
+    const claim = (c, up) => {
+      c.up = up; this.nodes.push(c);
+      return `<li><button type="button" class="box${c.dark ? ' dark' : ''}${c.assumed ? ' assumed' : ''}" data-id="${c.k}" aria-pressed="false">${X('false')}<span class="sr">Claim </span>${c.k}) ${c.t}</button>${c.g ? `<ul>${c.g.map(g => group(g, c)).join('')}</ul>` : ''}</li>`;
+    };
+    const group = (g, up) => {
+      g.up = up; g.id = g.l || `g${this.groups.length}`; this.groups.push(g);
+      const kind = g.no ? 'no' : 'yes', what = g.no ? (g.side ? ', a So-What objection' : ', a Not-So objection') : '';
+      const tag = g.l ? `<button type="button" class="tag ${kind}" data-id="${g.id}" data-what="${what}" aria-pressed="false">${X('weak')}<span class="sr">${g.no ? 'Outference' : 'Inference'} </span>${g.l}</button>`
+        : `<span class="sr">${name(g)}</span>`;
+      return `<li class="grp ${kind}">${tag}<ul>${g.c.map(c => claim(c, g)).join('')}</ul></li>`;
+    };
+    host.innerHTML = `<svg aria-hidden="true"></svg><ul>${claim(root)}</ul>`;
+    this.svg = host.firstChild;
+    this.el = Object.fromEntries([...host.querySelectorAll('[data-id]')].map(e => [e.dataset.id, e]));
+    this.show(null);
+  }
+  /** ids: a Set of what is on the map so far, or null for everything. */
+  show(ids) {
+    const had = this.on; this.on = ids;
+    const fresh = id => had && !had.has(id);
+    this.nodes.forEach(c => { const e = this.el[c.k]; e.parentNode.hidden = !this.has(c.k); e.classList.toggle('is-new', !!fresh(String(c.k))); });
+    this.groups.forEach(g => { const e = this.el[g.id]; if (e) { e.hidden = !this.has(g.id); e.parentNode.hidden = e.hidden && !g.c.some(c => this.has(c.k)); e.classList.toggle('is-new', !!fresh(g.id)); } });
+    this.fit();
+  }
+  /** Puts a red X on what has been judged false or weak. */
+  mark(bad) { Object.entries(this.el).forEach(([id, e]) => { e.querySelector('.bad').hidden = !bad.includes(id); }); }
+  has(id) { return !this.on || this.on.has(String(id)); }
+  size(e, px, em) {
+    Object.assign(e.style, { fontSize: `${px}px`, width: 'max-content', maxWidth: em ? `${em * px}px` : 'none', transform: '' });
+    let w = Math.ceil(e.getBoundingClientRect().width) + 1;
+    if (em && e.offsetHeight > px * 3) { // wrapped: only as wide as the longest line
+      const r = document.createRange(); r.selectNodeContents(e);
+      const box = e.getBoundingClientRect();
+      w = Math.ceil(Math.max(...[...r.getClientRects()].filter(q => q.width > 1.5).map(q => q.right)) - box.left + .7 * px + 3);
+    }
+    e.style.maxWidth = 'none'; e.style.width = `${w}px`;
+    return { w, h: e.offsetHeight };
+  }
+  /** Finds the largest type that fits. The whole map is measured, so nothing moves as claims are added. */
+  fit() {
+    const wide = this.host.clientWidth;
+    if (!wide) return;
+    this.host.classList.remove('list');
+    const hid = [...this.host.querySelectorAll('[hidden]')];
+    hid.forEach(e => { e.hidden = false; });
+    const key = `${wide}/${innerHeight}`;
+    if (this.key !== key) {
+      const room = innerHeight - 310; let best = null;
+      for (const px of [16, 15, 14, 13]) for (const em of [24, 19, 15, 13.4, 12, 11, 10, 9.2]) {
+        const p = this.plan(px, em);
+        if (p.w <= wide && (!best || (best.h > room && p.h < best.h - 24))) best = { px, em, h: p.h };
+      }
+      this.best = best; this.key = key;
+    }
+    this.at = this.best && this.plan(this.best.px, this.best.em);
+    hid.forEach(e => { e.hidden = true; });
+    if (this.at) this.draw(wide); else this.list();
+  }
+  list() {
+    this.host.classList.add('list'); this.host.style.height = ''; this.svg.innerHTML = '';
+    Object.values(this.el).forEach(e => e.removeAttribute('style'));
+  }
+  /** Rows of claims, with each family tucked in as close as its outline allows. */
+  plan(px, em) {
+    const s = px / 16, G = { claim: 12 * s, group: 26 * s, family: 22 * s, turn: 10, under: 2, label: 2, arm: 9, air: 8 };
+    const S = {};
+    this.nodes.forEach(c => { S[c.k] = this.size(this.el[c.k], px, c === this.root ? 36 : em); });
+    this.groups.forEach(g => { S[g.id] = this.el[g.id] ? this.size(this.el[g.id], Math.max(15, px)) : { w: 0, h: 0 }; });
+    const below = c => (c.g || []).filter(g => !g.side), beside = c => (c.g || []).filter(g => g.side);
+    const drop = g => S[g.id].h + 14;
+    const tall = [], tag = [];
+    const scan = (c, d) => {
+      tall[d] = Math.max(tall[d] || 0, S[c.k].h, ...beside(c).map(g => drop(g) + S[g.c[0].k].h));
+      below(c).forEach(g => { tag[d + 1] = Math.max(tag[d + 1] || 0, S[g.id].h); g.c.forEach(x => scan(x, d + 1)); });
+    };
+    scan(this.root, 0);
+    const top = [2], bar = [];
+    for (let d = 1; d < tall.length; d++) {
+      bar[d] = top[d - 1] + tall[d - 1] + G.turn + G.under + Math.max(tag[d], 16) + G.label;
+      top[d] = bar[d] + G.arm + G.air;
+    }
+    const pos = {}, info = {};
+    const merge = (into, from, dx) => from.forEach(([l, r], k) => { const was = into.get(k); into.set(k, was ? [Math.min(was[0], l + dx), Math.max(was[1], r + dx)] : [l + dx, r + dx]); });
+    const apart = (a, b, gap) => { let need = -Infinity; b.forEach(([l], k) => { if (a.has(k)) need = Math.max(need, a.get(k)[1] - l + gap); }); return need; };
+    const row = (list, d) => {
+      const edge = new Map(); let x = 0;
+      const items = list.flatMap(c => [{ c }, ...beside(c).map(g => ({ c: g.c[0], g }))]).map(i => {
+        const { w } = S[i.c.k];
+        Object.assign(i, { x, mid: x + w / 2, under: !i.g && below(i.c).length ? family(i.c, d + 1) : null });
+        x += w + G.claim; return i;
+      });
+      const width = x - G.claim;
+      edge.set(d, [0, width]);
+      const runs = [];
+      items.filter(i => i.under).forEach(i => {
+        let run = { of: [{ i, dx: 0 }], edge: new Map(i.under.edge), sum: i.mid };
+        while (runs.length) {
+          const last = runs.at(-1), dist = apart(last.edge, run.edge, G.family);
+          if (run.sum / run.of.length >= last.sum / last.of.length + dist) break;
+          merge(last.edge, run.edge, dist);
+          run = { of: [...last.of, ...run.of.map(o => ({ i: o.i, dx: o.dx + dist }))], edge: last.edge, sum: last.sum + run.sum - run.of.length * dist };
+          runs.pop();
+        }
+        runs.push(run);
+      });
+      runs.forEach(run => run.of.forEach(o => { o.i.at = run.sum / run.of.length + o.dx; merge(edge, o.i.under.edge, o.i.at); }));
+      return { edge, width, place(left) {
+        items.forEach(i => {
+          pos[i.c.k] = { x: left + i.x, y: top[d] + (i.g ? drop(i.g) : 0), ...S[i.c.k] };
+          if (i.g) info[i.g.id] = { side: 1, y: top[d] + S[i.g.id].h + 3, ...S[i.g.id], reach: G.claim };
+          i.under?.place(left + i.at);
+        });
+      } };
+    };
+    const family = (c, d) => {
+      const edge = new Map();
+      const parts = below(c).map((g, n) => {
+        const inner = row(g.c, d), x = n ? apart(edge, inner.edge, G.group) : 0;
+        merge(edge, inner.edge, x); return { g, inner, x };
+      });
+      const last = parts.at(-1), mid = (parts[0].x + parts[0].inner.width / 2 + last.x + last.inner.width / 2) / 2;
+      const moved = new Map(); merge(moved, edge, -mid);
+      return { edge: moved, place(at) { parts.forEach(({ g, inner, x }) => {
+        inner.place(at - mid + x);
+        info[g.id] = { y: bar[d], base: top[d - 1] + tall[d - 1] + G.turn, arm: G.arm, ...S[g.id] };
+      }); } };
+    };
+    const all = row([this.root], 0);
+    const left = Math.min(...[...all.edge.values()].map(e => e[0])), right = Math.max(...[...all.edge.values()].map(e => e[1]));
+    all.place(2 - left);
+    return { pos, info, w: right - left + 4, h: top.at(-1) + tall.at(-1) + 4 };
+  }
+  draw(wide) {
+    const { pos, info, w, h } = this.at, spare = (wide - w) / 2;
+    this.host.style.height = `${h}px`;
+    const move = (e, x, y) => { e.style.transform = `translate(${x}px,${y}px)`; };
+    this.nodes.forEach(c => move(this.el[c.k], pos[c.k].x + spare, pos[c.k].y));
+    let out = '';
+    this.groups.filter(g => this.has(g.id)).forEach(g => {
+      const i = info[g.id];
+      const on = g.c.flatMap(c => [c, ...(c.g || []).filter(x => x.side && this.has(x.id)).map(x => x.c[0])]).map(c => pos[c.k]);
+      let x = Math.min(...on.map(p => p.x)) + spare; const r = Math.max(...on.map(p => p.x + p.w)) + spare;
+      let mid = (x + r) / 2, d;
+      if (i.side) {
+        const y = i.y;
+        d = `M${x - i.reach} ${y}H${r}M${r - 34} ${y + 7}l20 -14`;
+        if (this.el[g.id]) move(this.el[g.id], mid - i.w / 2, y - i.h - 2);
+      } else {
+        const from = pos[g.up.k], own = g.up.g.filter(q => !q.side), n = own.indexOf(g);
+        const c1 = from.x + spare + from.w / 2, x1 = own.length === 1 && Math.abs(mid - c1) < from.w / 2 - 14 ? mid : c1 + (n - (own.length - 1) / 2) * 16, y1 = from.y + from.h, y = i.y;
+        const near = Math.abs(mid - x1) < 2;
+        d = near ? `M${mid} ${y1}V${y}` : `M${x1} ${y1}V${i.base}H${mid}V${y}`;
+        const c = g.no ? 0 : i.arm;
+        d += `M${x + 1} ${y + i.arm}${c ? `Q${x + 1} ${y} ${x + 1 + c} ${y}` : `V${y}`}H${r - 1 - c}${c ? `Q${r - 1} ${y} ${r - 1} ${y + i.arm}` : `V${y + i.arm}`}`;
+        const slash = this.el[g.id] ? y - 14 : (y1 + y) / 2;
+        if (g.no) d += `M${mid - 11} ${slash + 5}l22 -10`;
+        if (this.el[g.id]) move(this.el[g.id], mid + 12, y - i.h - 2);
+      }
+      out += `<path class="${g.no ? 'no' : 'yes'}" data-id="${g.id}" stroke-linejoin="round" d="${d}"/>`;
+    });
+    this.svg.innerHTML = out;
+    this.light(this.lit);
+  }
+  light(ids) {
+    this.lit = ids;
+    this.nodes.forEach(c => this.el[c.k].classList.toggle('is-lit', ids.includes(String(c.k))));
+    this.svg.querySelectorAll('path').forEach(p => p.classList.toggle('is-lit', ids.includes(p.dataset.id)));
+  }
+}
+
+/* ---- turning the pages ---- */
+const pages = [...document.querySelectorAll('#story > section')];
+const HINT = 'Select a claim or a letter on the map to see what to ask about it.';
+let map = null, which = null, at = -1, pinned = null;
+
+// mentions such as "Claims 3 and 4" or "Line C" light up what they name
+const MENTION = /\b(?:Claims?|Lines?|Inferences?|Outferences?|relationships)\s+(?:\d+|a|[A-G])\b(?:(?:,\s+(?:and\s+|or\s+)?|\s+(?:and|or)\s+)(?:\d+|[A-G])\b)*/g;
+pages.filter(p => p.dataset.map).forEach(p => {
+  const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), texts = [];
+  while (walk.nextNode()) texts.push(walk.currentNode);
+  texts.forEach(node => {
+    const s = node.data, found = [...s.matchAll(MENTION)];
+    if (!found.length) return;
+    const bits = document.createDocumentFragment(); let from = 0, last = 0;
+    found.forEach(m => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ref'; b.textContent = m[0];
+      b.dataset.refs = m[0].match(/\b(\d+|a|[A-G])\b/g).join(' '); b.setAttribute('aria-pressed', 'false');
+      // punctuation stays on the line with its claim
+      from = m.index + m[0].length;
+      const pre = /[(“‘]*$/.exec(s.slice(last, m.index))[0], post = /^[.,;:?!)”’]*/.exec(s.slice(from))[0];
+      const nb = document.createElement('span'); nb.className = 'nb'; nb.append(pre, b, post);
+      bits.append(s.slice(last, m.index - pre.length), nb); last = from += post.length;
+    });
+    bits.append(s.slice(from)); node.replaceWith(bits);
+  });
+});
+
+const ids = el => (el ? (el.dataset.refs ? el.dataset.refs.split(' ') : around(el.dataset.id)) : []);
+/** A connection and the claims it joins. */
+const around = l => { const g = map.groups.find(x => x.id === l); if (!g) return [l]; return [l, String(g.up.k), ...g.c.map(c => String(c.k)), ...(g.side ? [g.up.up.id] : [])]; };
+function paint(el) {
+  map?.light(el ? ids(el) : pages[at - 1].dataset.light?.split(' ') || []);
+  document.querySelectorAll('.ref').forEach(b => { b.classList.toggle('is-lit', b === el); b.setAttribute('aria-pressed', b === pinned); });
+  document.querySelectorAll('#map .tag, #map .box').forEach(b => b.setAttribute('aria-pressed', b === pinned));
+}
+function pin(el) {
+  pinned = el === pinned ? null : el;
+  paint(pinned);
+  const id = pinned?.dataset.id, x = id && (map.groups.find(g => g.id === id) || map.nodes.find(c => String(c.k) === id));
+  $('say').textContent = x ? ask(x, +pages[at - 1].dataset.ask) : HINT;
+}
+
+function turn(n, focus = true) {
+  n = Math.max(0, Math.min(pages.length, n));
+  if (n === at) return;
+  at = n; pinned = null;
+  const p = pages[n - 1];
+  $('cover').hidden = !!p; $('top').hidden = $('desk').hidden = $('bar').hidden = !p;
+  pages.forEach(x => { x.hidden = x !== p; });
+  if (p) {
+    const { ch, map: m, show = 'all', bad = '' } = p.dataset;
+    $('chapter').textContent = TITLES[ch];
+    $('count').textContent = `Page ${n} of ${pages.length}`;
+    $('next').textContent = n === pages.length ? 'Cover' : 'Next';
+    document.querySelectorAll('header [data-ch]').forEach(b => (b.dataset.ch === ch ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    {
+      if (m !== which) {
+        // a map that grew out of the one before it shows what is new
+        const old = map && m === 'bridge' && which === 'stodmore' ? new Set(Object.keys(map.el)) : null;
+        map = new ArgMap($('map'), MAPS[m]); which = m; map.on = old;
+      }
+      $('paper').classList.toggle('napkin', ch === '1');
+      map.mark(bad.split(' ')); map.lit = []; map.show(show === 'all' ? null : new Set(show.split(' ')));
+      $('say').textContent = HINT; paint(null);
+      // a map taller than its page is scrolled to the part being discussed
+      const look = [...$('map').querySelectorAll('.box.is-lit, .box.is-new')], view = $('view');
+      view.scrollTop = 0;
+      if (look.length) {
+        const box = view.getBoundingClientRect(), all = look.map(e => e.getBoundingClientRect());
+        view.scrollTop = Math.min(Math.max(...all.map(q => q.bottom)) - box.bottom + 8, Math.max(0, Math.min(...all.map(q => q.top)) - box.top - 24));
+      }
+    }
+  }
+  try { history.replaceState(null, '', p ? `#page-${n}` : '#cover'); } catch {}
+  scrollTo(0, 0);
+  if (focus) $(p ? 'chapter' : 'title').focus({ preventScroll: true });
+}
+const fromHash = () => Number((/^#page-(\d+)$/.exec(location.hash) || [])[1] || 0);
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.to) turn(+b.dataset.to);
+  else if (b.dataset.ch) turn(pages.findIndex(p => p.dataset.ch === b.dataset.ch) + 1);
+  else if (b.id === 'back') turn(at - 1);
+  else if (b.id === 'next') turn(at === pages.length ? 0 : at + 1);
+  else if (b.matches('.ref, .tag, .box')) pin(b);
+});
+document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && map && at) { const b = e.target.closest?.('.ref, .tag, .box'); paint(b || pinned); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) pin(pinned); });
+addEventListener('hashchange', () => turn(fromHash()));
+const refit = () => { if (map) { map.key = null; map.fit(); } };
+addEventListener('resize', refit);
+document.fonts?.ready.then(refit);
+
+/* ---- the cover: a painting and a copy that isn't quite the same ---- */
+{
+  const painting = copy => `
+    <rect x="-8" y="-8" width="266" height="346" fill="#0c1a52" opacity=".55" transform="translate(14 16)"/>
+    <rect x="-8" y="-8" width="266" height="346" fill="#e9b949"/><path d="M-8 338L10 320H240L258 338z" fill="#a97516"/><path d="M258-8L240 10V320L258 338z" fill="#c48f26"/>
+    <rect x="10" y="10" width="230" height="310" fill="#fbf4e4"/>
+    <circle cx="92" cy="108" r="64" fill="#e2402b"/><circle cx="92" cy="108" r="${copy ? 30 : 38}" fill="#17214f"/><circle cx="104" cy="98" r="13" fill="#ffd447"/>
+    <path d="M${copy ? '222 40L228 196 134 170' : '226 46L214 190 126 158'}z" fill="#ffc21f"/>
+    <path d="M28 282L206 118" stroke="#111831" stroke-width="7"/><path d="M52 296L222 ${copy ? 214 : 196}" stroke="#111831" stroke-width="3"/>
+    <path d="M140 296a62 62 0 0 1 ${copy ? '88 -50' : '76 -58'}" fill="none" stroke="#1583a8" stroke-width="13"/>
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => i % 2 === (copy ? 1 : 0)).map(i => `<rect x="${30 + i % 3 * 19}" y="${196 + Math.floor(i / 3) * 19}" width="19" height="19" fill="#111831"/>`).join('')}
+    <path d="M160 34q14 -16 28 0t28 0" fill="none" stroke="#e2402b" stroke-width="5"/>${copy ? '' : '<circle cx="190" cy="222" r="10" fill="#e2402b"/>'}
+    <text x="232" y="314" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#111831">Pintor</text>`;
+  $('art').innerHTML = `<g transform="translate(22 48)">${painting(false)}</g><g transform="translate(328 48)">${painting(true)}</g>`;
+}
+turn(fromHash(), false);
+}
+</script>
+</body>
+</html>
