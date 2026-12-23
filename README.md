@@ -6,7 +6,7 @@ An interactive detective story that teaches how to evaluate a mapped argument, b
 
 **Read it:** https://donawarren-netizen.github.io/swindling-forger/
 
-The whole page is one file, `index.html`.
+The whole page is one file, `index.html`. The printable Word version is in `downloads/`.
 
 ## Credits
 
